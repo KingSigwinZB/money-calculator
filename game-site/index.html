@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Money Calculator</title>
+
+<style>
+body{
+  font-family:sans-serif;
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:40px;
+}
+.box{
+  background:#222;
+  padding:25px;
+  border-radius:15px;
+  width:340px;
+  margin:auto;
+}
+select{padding:8px;margin:10px;}
+img{border-radius:10px;margin:10px;}
+</style>
+</head>
+
+<body>
+<div class="box">
+
+<h2>ブレインロット計算機</h2>
+
+<h3>選択したキャラ</h3>
+<img id="charImg" width="220"><br>
+
+<select id="character" onchange="calc()">
+<option value="10000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/10/Ketupat-Kepat-Prekupat.webp>Ketupat Kepat Prekupat ($10M/s)</option>
+<option value="11500000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2026/01/Catino-Timeno.webp>Catino Timeno ($11.5M/s)</option>
+<option value="12000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/10/Chicleteira-Bicicleteira.webp>Dul Dul Dul ($12M/s)</option>
+<option value="13000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/12/W-or-L.webp>W or L ($13M/s)</option>
+<option value="13500000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2026/01/Nooo-My-Bicicleteira-1.webp>Nooo My Bicicleteira ($13.5M/s)</option>
+<option value="14000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/12/Cookipat.webp>Cookipat ($14M/s)</option>
+<option value="15000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/11/Los-Garamadungcitos.webp>Los Garamadungcitos ($15M/s)</option>
+<option value="16000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2026/01/Aquanaut.webp>Aquanaut ($16M/s)</option>
+<option value="17000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/12/Lirili-Ralilu.webp>Lirili Ralilu ($17M/s)</option>
+<option value="20000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/10/La-Esok-Sekolah.webp>La Esok Sekolah ($20M/s)</option>
+<option value="22000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/12/Pitiata-Baem.webp>Pitiata Baem ($22M/s)</option>
+<option value="25000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/10/Chimpanzini-Kingini.webp>Chimpanzini Kingini ($25M/s)</option>
+<option value="27000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/12/Yule-Yule-Il-Reino.webp>Yule Yule Il Reino ($27M/s)</option>
+<option value="30000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/11/Strawberry-Elephant.webp>Strawberry Elephant ($30M/s)</option>
+<option value="32000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/12/Klombo.webp>Klombo ($32M/s)</option>
+<option value="33000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2026/01/Tictac-Tictac-Sahur-1.webp>Tictac Tictac Sahur ($33M/s)</option>
+<option value="35000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/12/Shtekerito-el-Bulbonito.webp>Shtekerito el Bulbonito ($35M/s)</option>
+<option value="40000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/10/Spaghetti-Tualetti.webp>Spaghetti Tualetti ($40M/s)</option>
+<option value="42000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/12/Santatini-el-Treeetini.webp>Santatini el Treeetini ($42M/s)</option>
+<option value="45000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/12/Cabritos-Brotheritos.webp>Cabritos Brotheritos ($45M/s)</option>
+<option value="50000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/10/Cannelloni-Dragoni.webp>Cannelloni Dragoni ($50M/s)</option>
+<option value="57000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2026/01/Gorgonzilla-1.webp>Gorgonzilla ($57M/s)</option>
+<option value="60000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/12/La-Crazy-Combinacion.webp>La Crazy Combinacion ($60M/s)</option>
+<option value="75000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/10/Gigalitraktos-Spidorobos.webp>Gigalitraktos Spidorobos ($75M/s)</option>
+<option value="90000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2026/01/Tiramisubmarini.webp>Tiramisubmarini ($90M/s)</option>
+<option value="100000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/11/Garbagzilla.webp>Garbagzilla ($100M/s)</option>
+<option value="115000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2026/01/Cannone-Maledettone.webp>Cannone Maledettone ($115M/s)</option>
+<option value="1000000000000" data-img=https://brainrot.fnjpnews.com/wp-content/uploads/2025/12/SKIBIDI-TOILET.webp>Skibidi Toilet ($1T/s)</option>
+</select>
+
+<h3>色</h3>
+<div id="mutations">
+<label><input type="checkbox" value="1.25" onchange="calc()"> Gold &times;1.25</label><br>
+<label><input type="checkbox" value="1.5" onchange="calc()"> Diamond &times;1.5</label><br>
+<label><input type="checkbox" value="3" onchange="calc()"> Galaxy &times;3</label><br>
+<label><input type="checkbox" value="5" onchange="calc()"> Zombie &times;5</label><br>
+<label><input type="checkbox" value="6" onchange="calc()"> Dreamy &times;6</label><br>
+<label><input type="checkbox" value="7" onchange="calc()"> ICE&amp;FIRE &times;7</label><br>
+<label><input type="checkbox" value="8" onchange="calc()"> Carnival &times;8</label><br>
+<label><input type="checkbox" value="9" onchange="calc()"> Aqua &times;9</label><br>
+<label><input type="checkbox" value="9.5" onchange="calc()"> Neon &times;9.5</label><br>
+<label><input type="checkbox" value="10" onchange="calc()"> Halloween &times;10</label><br>
+<label><input type="checkbox" value="10" onchange="calc()"> Rainbow &times;10</label><br>
+<label><input type="checkbox" value="10.5" onchange="calc()"> Chocolate &times;10.5</label><br>
+<label><input type="checkbox" value="11" onchange="calc()"> Darkness &times;11</label><br>
+<label><input type="checkbox" value="11" onchange="calc()"> Toxic &times;11</label><br>
+<label><input type="checkbox" value="12" onchange="calc()"> Christmas &times;12</label><br>
+
+</div>
+
+<h3>変異</h3>
+
+<div id="extras">
+
+<label><input type="checkbox" class="extra" value="1.5" onchange="calc()"> Lightning</label><br>
+<label><input type="checkbox" class="extra" value="2" onchange="calc()"> Frozen </label><br>
+<label><input type="checkbox" class="extra" value="2" onchange="calc()"> Fireworks</label><br>
+<label><input type="checkbox" class="extra" value="3" onchange="calc()"> Glitch</label><br>
+<label><input type="checkbox" class="extra" value="5" onchange="calc()"> Wave</label><br>
+<label><input type="checkbox" class="extra" value="4" onchange="calc()"> Pumpkin</label><br>
+<label><input type="checkbox" class="extra" value="5" onchange="calc()"> Skibidi</label><br>
+
+</div>
+
+
+
+<h2 id="result">結果: -</h2>
+
+</div>
+
+<script>
+function formatMoney(num){
+  const n = Number(num.toFixed(0));
+
+  if(n >= 1e12) return (n/1e12).toFixed(2)+"T";
+  if(n >= 1e9)  return (n/1e9).toFixed(2)+"B";
+  if(n >= 1e6)  return (n/1e6).toFixed(2)+"M";
+  return n.toLocaleString();
+}
+
+function calc(){
+
+  const select = document.getElementById("character");
+
+  // キャラ画像
+  const imgUrl = select.options[select.selectedIndex].dataset.img;
+  document.getElementById("charImg").src = imgUrl;
+
+  // 基礎額
+  const base = Number(select.value);
+
+  // ① 変異倍率（掛け算）
+  let mutationMulti = 1;
+  document.querySelectorAll("#mutations input:checked").forEach(cb=>{
+      mutationMulti *= Number(cb.value);
+  });
+
+  const mutationResult = base * mutationMulti;
+
+  // ② 追加要素（基礎額×倍率を足す）
+  let extraMulti = 0;
+  document.querySelectorAll(".extra:checked").forEach(cb=>{
+      extraMulti += Number(cb.value);
+  });
+
+  const extraResult = base * extraMulti;
+
+  // ★最終結果
+  const total = mutationResult + extraResult;
+
+  document.getElementById("result").innerText =
+      "結果: $" + formatMoney(total) + "/s";
+}
+
+
+
+window.onload = calc;
+</script>
+
+</body>
+</html>
+
+<!-- ▼ここを追加 -->
+ 製作者
+<a href="https://x.com/KingSigwinZB" target="_blank" rel="noopener noreferrer" class="creator-x-btn">
+  𝕏 @KingSigwinZB
+</a>
+/
+画像
+<a href="https://x.com/FortniteJPNews" target="_blank" rel="noopener noreferrer" class="creator-x-btn">
+   𝕏 @FortniteJPNews
+</a>
